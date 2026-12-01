@@ -75,20 +75,32 @@ var gameplay_camera_fov: float = 75.0
 
 @export var title_prefix: String = ""
 @export var title_suffix: String = ""
-@export var marker_screen_offset: Vector2 = Vector2.ZERO
+@export var marker_screen_offset: Vector2 = Vector2(100,100)
 
 
-@export_group("Loading Overlay")
+# --------------------------------------------------
+# PROCEDURAL CLOUD SETTINGS
+# --------------------------------------------------
 
-## Image displayed over the entire screen during level loading.
-@export var loading_image: Texture2D
+@export_group("Procedural Clouds")
 
-## Optional background color if no image is assigned.
-@export var loading_background: Color = Color.BLACK
+@export var cloud_color: Color = Color(0.95, 0.97, 1.0)
+
+@export var cloud_coverage: float = 0.48
+
+@export var cloud_density: float = 1.4
+
+@export var cloud_scale: float = 3.0
+
+@export var cloud_speed: float = 0.035
+
+@export var cloud_fade_duration: float = 1.5
+
+@export var cloud_clear_duration: float = 2.0
 
 var loading_layer: CanvasLayer
-var loading_rect: TextureRect
-
+var loading_rect: ColorRect
+var cloud_material: ShaderMaterial
 # --------------------------------------------------
 # INTERNAL STATE
 # --------------------------------------------------
@@ -215,28 +227,25 @@ func transition_to_level(
 	)
 
 	# ----------------------------------------------
-	# PHASE 2: RISE ABOVE THE ISLAND
+	# PHASE 2: ASCEND INTO THE SKY
+	# CLOUDS FADE IN DURING ASCENT
 	# ----------------------------------------------
 
-	var map_position := Vector3(
-		map_camera_xy.x,
-		map_camera_height,
-		map_camera_xy.y
+	var cloud_position := (
+		transition_camera.global_position
+		+ Vector3(0.0, map_camera_height, 0.0)
 	)
 
-	var map_focus := Vector3(
-		map_camera_xy.x,
-		map_focus_height,
-		map_camera_xy.y
+	var cloud_basis := Basis(
+		Vector3.RIGHT,
+		deg_to_rad(-85.0)
 	)
 
-	var map_basis := _look_at_basis(map_position, map_focus)
-
-	await _animate_camera(
-		map_position,
-		map_basis,
-		rise_duration,
-		map_camera_fov
+	await _animate_camera_and_clouds(
+		cloud_position,
+		cloud_basis,
+		1.0,
+		rise_duration
 	)
 	
 	
@@ -249,17 +258,22 @@ func transition_to_level(
 	if level_title != null:
 		level_title.visible = false
 
-	# Cover the screen before changing the level.
-	loading_layer.visible = true
+	# ----------------------------------------------
+	# PHASE 3: ENTER THE CLOUDS
+	# ----------------------------------------------
 
-	# Ensure the overlay gets rendered before loading begins.
+	await _animate_clouds(
+		1.0,
+		cloud_fade_duration
+	)
+
+	# Wait until the cloud shader has rendered.
 	await RenderingServer.frame_post_draw
 
-	# Change levels underneath the overlay.
+	# Change the level while everything is covered.
 	if change_level.is_valid():
 		change_level.call()
 
-	# Wait for the new level to enter the scene tree.
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 
@@ -278,10 +292,6 @@ func transition_to_level(
 
 	# Hold the overhead view before changing levels.
 	await get_tree().create_timer(map_hold_duration/2).timeout
-
-	# Change the actual level while the camera remains overhead.
-	if change_level.is_valid():
-		change_level.call()
 
 	# Allow the new level to enter the scene tree.
 	await get_tree().process_frame
@@ -328,11 +338,9 @@ func transition_to_level(
 	player.set_physics_process(false)
 	camera.current = false
 	camera.visible = false
-	
-	loading_layer.visible = false
-	
-	await get_tree().create_timer(map_hold_duration/2).timeout
-	loading_layer.visible = false
+
+	# Clouds remain fully visible while we prepare the descent.
+	await get_tree().create_timer(map_hold_duration / 2).timeout
 
 	# ----------------------------------------------
 	# PHASE 4: MOVE TOWARD THE NEW LOCATION
@@ -366,16 +374,46 @@ func transition_to_level(
 	camera = player.get_node("Head/Main Camera")
 
 	# ----------------------------------------------
-	# PHASE 5: DESCEND INTO FIRST-PERSON VIEW
+	# PHASE 5: AERIAL DESCENT + CLEAR CLOUDS
 	# ----------------------------------------------
 
-	# Aim toward the destination as the camera descends.
-	# The final view will be restored to the player's
-	# own Camera3D transform.
+	# Get the player's actual camera position.
 	var target_player_camera_transform := (
 		player.global_transform
 		* saved_camera_player_transform
 	)
+
+	# Stop above the player, rather than inside the player.
+	var aerial_position := Vector3(
+		destination.x,
+		destination.y + 2.0,
+		destination.z
+	)
+
+	var aerial_basis := _look_at_basis(
+		aerial_position,
+		destination
+	)
+
+	# ----------------------------------------------
+	# STAGE 1:
+	# Descend towards player while clouds fade out.
+	# ----------------------------------------------
+
+	await _animate_camera_and_clouds(
+		aerial_position,
+		aerial_basis,
+		0.0,
+		descent_duration
+	)
+
+	# Clouds are now completely gone.
+	loading_layer.visible = false
+
+	# ----------------------------------------------
+	# STAGE 2:
+	# Move camera into player's first-person position.
+	# ----------------------------------------------
 
 	var final_camera_transform := Transform3D(
 		target_player_camera_transform.basis,
@@ -385,21 +423,9 @@ func transition_to_level(
 	await _animate_camera(
 		final_camera_transform.origin,
 		final_camera_transform.basis,
-		descent_duration,
+		1.2,
 		gameplay_camera_fov
 	)
-	
-	camera.make_current()
-	transition_camera.clear_current()
-
-	player.global_position = destination
-	_restore_player()
-
-	# Reveal the new level.
-	loading_layer.visible = false
-
-	busy = false
-	transition_finished.emit()
 
 	# ----------------------------------------------
 	# PHASE 6: RESTORE GAMEPLAY
@@ -427,6 +453,222 @@ func transition_to_level(
 	transition_finished.emit()
 
 
+func _create_cloud_shader() -> ShaderMaterial:
+
+	var shader := Shader.new()
+
+	shader.code = """
+shader_type canvas_item;
+
+uniform vec4 cloud_color : source_color =
+    vec4(0.95, 0.97, 1.0, 1.0);
+
+uniform float coverage : hint_range(0.0, 1.0) = 0.48;
+
+uniform float density : hint_range(0.1, 3.0) = 1.4;
+
+uniform float cloud_scale : hint_range(0.5, 10.0) = 3.0;
+
+uniform float cloud_opacity : hint_range(0.0, 1.0) = 0.0;
+
+uniform float cloud_time = 0.0;
+
+
+float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7)))
+        * 43758.5453);
+}
+
+
+float noise(vec2 p) {
+
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+
+    f = f * f * (3.0 - 2.0 * f);
+
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+
+    return mix(
+        mix(a, b, f.x),
+        mix(c, d, f.x),
+        f.y
+    );
+}
+
+
+float fbm(vec2 p) {
+
+    float value = 0.0;
+    float amplitude = 0.5;
+
+    for (int i = 0; i < 5; i++) {
+
+        value += noise(p) * amplitude;
+
+        p *= 2.0;
+        amplitude *= 0.5;
+    }
+
+    return value;
+}
+
+
+void fragment() {
+
+    vec2 uv = UV;
+
+    // Animated cloud movement.
+    vec2 movement = vec2(
+        cloud_time * 0.035,
+        cloud_time * 0.012
+    );
+
+    vec2 p = uv * cloud_scale + movement;
+
+    // Multiple layers of procedural noise.
+    float large_clouds = fbm(p);
+
+    float small_clouds = fbm(
+        p * 2.2 + vec2(4.7, 8.3)
+    );
+
+    float cloud_noise =
+        large_clouds * 0.75 +
+        small_clouds * 0.25;
+
+    // Cloud coverage.
+    float threshold = 1.0 - coverage;
+
+    float clouds = smoothstep(
+        threshold - 0.15,
+        threshold + 0.15,
+        cloud_noise
+    );
+
+    clouds = clamp(
+        clouds * density,
+        0.0,
+        1.0
+    );
+
+    // Slightly brighter cloud highlights.
+    float highlights = smoothstep(
+        0.58,
+        0.85,
+        cloud_noise
+    );
+
+    vec3 final_color = mix(
+        cloud_color.rgb * 0.82,
+        cloud_color.rgb,
+        highlights
+    );
+
+    COLOR = vec4(
+        final_color,
+        clouds * cloud_opacity
+    );
+}
+"""
+
+	var material := ShaderMaterial.new()
+	material.shader = shader
+
+	material.set_shader_parameter(
+		"cloud_color",
+		cloud_color
+	)
+
+	material.set_shader_parameter(
+		"coverage",
+		cloud_coverage
+	)
+
+	material.set_shader_parameter(
+		"density",
+		cloud_density
+	)
+
+	material.set_shader_parameter(
+		"cloud_scale",
+		cloud_scale
+	)
+
+	material.set_shader_parameter(
+		"cloud_opacity",
+		0.0
+	)
+
+	return material
+
+
+func _animate_camera_and_clouds(
+	target_position: Vector3,
+	target_basis: Basis,
+	target_cloud_opacity: float,
+	duration: float,
+	target_fov: float = -1.0
+) -> void:
+
+	if current_tween != null and current_tween.is_running():
+		current_tween.kill()
+
+	# Make sure the cloud overlay is visible.
+	loading_layer.visible = true
+
+	var tween := create_tween()
+	current_tween = tween
+
+	# All animations happen simultaneously.
+	tween.set_parallel(true)
+
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+
+	# Animate camera position.
+	tween.tween_property(
+		transition_camera,
+		"global_position",
+		target_position,
+		duration
+	)
+
+	# Animate camera rotation.
+	tween.tween_property(
+		transition_camera,
+		"global_basis",
+		target_basis,
+		duration
+	)
+
+	# Animate camera FOV if requested.
+	if target_fov > 0.0:
+		tween.tween_property(
+			transition_camera,
+			"fov",
+			target_fov,
+			duration
+		)
+
+	# Animate cloud opacity simultaneously.
+	tween.tween_method(
+		func(value: float):
+			cloud_material.set_shader_parameter(
+				"cloud_opacity",
+				value
+			),
+		float(cloud_material.get_shader_parameter(
+		    "cloud_opacity"
+		)),
+		target_cloud_opacity,
+		duration
+	)
+
+	await tween.finished
 
 func _get_current_player() -> CharacterBody3D:
 	var manager := get_parent().get_node_or_null(
@@ -455,37 +697,80 @@ func _get_player_camera(
 	) as Camera3D
 
 
+
 func _create_loading_overlay() -> void:
+
 	loading_layer = CanvasLayer.new()
-	loading_layer.name = "LoadingOverlay"
+	loading_layer.name = "CloudTransitionOverlay"
 	loading_layer.layer = 100
 	loading_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+
 	add_child(loading_layer)
 
-	if loading_image != null:
-		loading_rect = TextureRect.new()
-		loading_rect.name = "LoadingImage"
-		loading_rect.texture = loading_image
-		loading_rect.stretch_mode = TextureRect.STRETCH_SCALE
-		loading_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		loading_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		loading_rect.set_anchors_and_offsets_preset(
-			Control.PRESET_FULL_RECT
-		)
-		loading_layer.add_child(loading_rect)
-	else:
-		var background := ColorRect.new()
-		background.name = "LoadingBackground"
-		background.color = loading_background
-		background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		background.set_anchors_and_offsets_preset(
-			Control.PRESET_FULL_RECT
-		)
-		loading_layer.add_child(background)
+	loading_rect = ColorRect.new()
+	loading_rect.name = "ProceduralClouds"
+
+	loading_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	loading_rect.set_anchors_and_offsets_preset(
+		Control.PRESET_FULL_RECT
+	)
+
+	cloud_material = _create_cloud_shader()
+
+	loading_rect.material = cloud_material
+
+	loading_layer.add_child(loading_rect)
 
 	loading_layer.visible = false
-	
-	
+
+
+func _animate_clouds(
+	target_opacity: float,
+	duration: float
+) -> void:
+
+	if current_tween != null and current_tween.is_running():
+		current_tween.kill()
+
+	loading_layer.visible = true
+
+	var tween := create_tween()
+
+	current_tween = tween
+
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+
+	tween.tween_method(
+		func(value: float):
+			cloud_material.set_shader_parameter(
+				"cloud_opacity",
+				value
+			),
+		cloud_material.get_shader_parameter(
+		    "cloud_opacity"
+		),
+		target_opacity,
+		duration
+	)
+
+	await tween.finished
+
+
+func _process(_delta: float) -> void:
+
+	if cloud_material != null and loading_layer.visible:
+
+		var param = cloud_material.get_shader_parameter("cloud_time")
+		if param == null: param = 0.0
+		var time = float(param)
+
+		cloud_material.set_shader_parameter(
+			"cloud_time",
+			time + _delta
+		)
+
 # ==================================================
 # CAMERA ANIMATION HELPERS
 # ==================================================

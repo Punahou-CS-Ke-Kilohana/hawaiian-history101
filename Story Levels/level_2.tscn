@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="1_xi3o7"]
 [ext_resource type="Texture2D" uid="uid://c2kq8k0ttat7k" path="res://Assets/Tropical_Environment_Pack_v2.0_Ready/Tropical Rain Forest_Source v2.0/game/art/terrains/Tropic/Beach110.jpg" id="3_pdq1q"]
 [ext_resource type="PackedScene" uid="uid://q5y2pgj3kg3a" path="res://Story Levels/Islands/o'ahu.tscn" id="4_8d5wy"]
+[ext_resource type="PackedScene" uid="uid://b3h6xxw20tief" path="res://Assets/npcs/makaainana_woman/makaainana_woman.glb" id="7_scugw"]
+[ext_resource type="PackedScene" uid="uid://js3an0ur2jwh" path="res://Assets/npcs/makaainana_man/makaainana_man.glb" id="8_vhfqa"]
 [ext_resource type="Material" uid="uid://btm6ptrnke1xj" path="res://Assets/Tropical_Environment_Pack_v2.0_Ready/Tropical Rain Forest_Source v2.0/game/core/art/water/water_shader.tres" id="9_7labw"]
 [ext_resource type="PackedScene" uid="uid://br70rkcktxt1e" path="res://Day-Night-Cycle.tscn" id="10_dbarw"]
 
@@ -21,7 +23,7 @@ uv1_scale = Vector3(64, 64, 64)
 script = ExtResource("1_7nt0o")
 
 [node name="ProtoController" parent="." unique_id=709718729 instance=ExtResource("1_xi3o7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -131.95564, 34.929764, 221.58429)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96.83703, 26.541626, -71.580055)
 
 [node name="Environment" type="Node3D" parent="." unique_id=58842026]
 
@@ -41,3 +43,9 @@ transform = Transform3D(1, 0, 0, 0, -0.99999994, -8.742277e-08, 0, 8.742277e-08,
 transform = Transform3D(500, 0, 0, 0, 500, 0, 0, 0, 500, 0, -5, 0)
 material_override = SubResource("StandardMaterial3D_hiukg")
 mesh = SubResource("PlaneMesh_5pks6")
+
+[node name="makaainana_woman" parent="." unique_id=942229473 instance=ExtResource("7_scugw")]
+transform = Transform3D(0.516695, 0, 0.8561695, 0, 1, 0, -0.8561695, 0, 0.516695, 95.55379, 25.035406, -71.63189)
+
+[node name="makaainana_man" parent="." unique_id=187164569 instance=ExtResource("8_vhfqa")]
+transform = Transform3D(0.60036284, 0, 0.79972774, 0, 1, 0, -0.79972774, 0, 0.60036284, 95.7173, 25.036308, -72.86615)

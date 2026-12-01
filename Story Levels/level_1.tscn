@@ -74,10 +74,10 @@ size = Vector3(0.33654785, 1, 0.3043213)
 script = ExtResource("1_hiukg")
 
 [node name="ProtoController" parent="." unique_id=709718729 instance=ExtResource("1_w0ckv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -167.76901, 17.261688, -348.74448)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.282894, 48.491627, -57.781273)
 
 [node name="DirectionArrow" type="Node3D" parent="ProtoController" unique_id=1670372266 node_paths=PackedStringArray("target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257.59692, -40.14695, 672.1464)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.545017, -71.37689, 381.1832)
 script = ExtResource("6_hiukg")
 target = NodePath("../../Village Location")
 arrow_height = 2.5

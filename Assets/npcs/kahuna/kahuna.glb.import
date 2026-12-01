@@ -42,7 +42,7 @@ materials/extract_path=""
 _subresources={
 "nodes": {
 "PATH:Kahuna_Rig/Skeleton3D": {
-"retarget/bone_map": Resource("res://Assets/npcs/godot_support/mixamo_bonemap.tres")
+"retarget/bone_map": Resource("uid://bfu2q10ixwh2o", "res://Assets/npcs/godot_support/mixamo_bonemap.tres")
 }
 }
 }

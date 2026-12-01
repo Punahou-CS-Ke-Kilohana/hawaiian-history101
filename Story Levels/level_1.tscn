@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://c2kq8k0ttat7k" path="res://Assets/Tropical_Environment_Pack_v2.0_Ready/Tropical Rain Forest_Source v2.0/game/art/terrains/Tropic/Beach110.jpg" id="9_ksg7w"]
 [ext_resource type="PackedScene" uid="uid://br70rkcktxt1e" path="res://Day-Night-Cycle.tscn" id="9_pl3mh"]
 [ext_resource type="Script" uid="uid://2g5it6ntbi02" path="res://Story Levels/faint-lvl1.gd" id="12_806wk"]
+[ext_resource type="PackedScene" uid="uid://brjbkvxu6afyy" path="res://items/Spear.tscn" id="13_v1jij"]
+[ext_resource type="PackedScene" uid="uid://d3k86bl0hf2v5" path="res://trajectory.tscn" id="14_8odcs"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_hiukg"]
 
@@ -75,6 +77,7 @@ script = ExtResource("1_hiukg")
 
 [node name="ProtoController" parent="." unique_id=709718729 instance=ExtResource("1_w0ckv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.282894, 48.491627, -57.781273)
+base_speed = 5.0
 
 [node name="DirectionArrow" type="Node3D" parent="ProtoController" unique_id=1670372266 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.545017, -71.37689, 381.1832)
@@ -178,5 +181,11 @@ script = ExtResource("12_806wk")
 transform = Transform3D(-0.011357814, 0, -0.9999355, 0, 0.99996424, 0, 0.9999355, 0, -0.011357814, -1.2906603, 0.23587307, 1.3604153)
 shape = SubResource("BoxShape3D_ak7rw")
 debug_color = Color(0.9607843, 0, 0.5137255, 1)
+
+[node name="Spear" parent="." unique_id=871536686 instance=ExtResource("13_v1jij")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 88.73761, 25.667843, -37.02995)
+
+[node name="Trajectory" parent="." unique_id=1374291331 node_paths=PackedStringArray("player") instance=ExtResource("14_8odcs")]
+player = NodePath("../ProtoController")
 
 [connection signal="body_entered" from="FaintTrigger" to="FaintTrigger" method="_on_body_entered"]

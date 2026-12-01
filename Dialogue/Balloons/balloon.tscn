@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d2ve2jorgpqfc" path="res://Dialogue/Balloons/balloon.gd" id="1_36de5"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_a8ve6"]
-[ext_resource type="Resource" uid="uid://by71uk22gsro2" path="res://Dialogue/Balloons/.KK_dalogue.dialogue" id="2_trlhe"]
+[ext_resource type="Resource" uid="uid://p5xv1tqynsgp" path="res://Dialogue/Balloons/villager.dialogue" id="2_trlhe"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
 [ext_resource type="Texture2D" uid="uid://bnfx22nitf03g" path="res://Assets/UI/title.png" id="3_jybnj"]
 [ext_resource type="FontFile" uid="uid://biunoei28mcle" path="res://Assets/UI/Atkinson-Hyperlegible-Bold-102.ttf" id="4_8qusr"]

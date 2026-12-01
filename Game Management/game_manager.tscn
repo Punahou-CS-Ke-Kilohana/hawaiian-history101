@@ -8,7 +8,7 @@
 [ext_resource type="FontFile" uid="uid://biunoei28mcle" path="res://Assets/UI/Atkinson-Hyperlegible-Bold-102.ttf" id="4_54a4o"]
 [ext_resource type="PackedScene" uid="uid://ftf8kt51x4l1" path="res://NPC.tscn" id="5_6xf3g"]
 [ext_resource type="PackedScene" uid="uid://vvfy8aomh8rm" path="res://UI/actionable.tscn" id="6_8f5vu"]
-[ext_resource type="Resource" uid="uid://by71uk22gsro2" path="res://Dialogue/Balloons/.KK_dalogue.dialogue" id="7_ytakj"]
+[ext_resource type="Resource" uid="uid://qc4sq2ara30" path="res://Dialogue/Balloons/KK_dialogue.dialogue" id="7_ytakj"]
 [ext_resource type="Resource" uid="uid://ctpfh8m6hvji5" path="res://notyet.dialogue" id="8_s2ats"]
 [ext_resource type="PackedScene" uid="uid://cpb8px75dpsxn" path="res://Dialogue/Balloons/balloon.tscn" id="9_1g8hn"]
 [ext_resource type="Resource" uid="uid://p5xv1tqynsgp" path="res://Dialogue/Balloons/villager.dialogue" id="10_4ei6l"]

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://qc4sq2ara30"
+path="res://.godot/imported/KK_dialogue.dialogue-a8ca3196ac13e15d21f744e1ca1b11a0.tres"
+
+[deps]
+
+source_file="res://Dialogue/Balloons/KK_dialogue.dialogue"
+dest_files=["res://.godot/imported/KK_dialogue.dialogue-a8ca3196ac13e15d21f744e1ca1b11a0.tres"]
+
+[params]
+
+defaults=true

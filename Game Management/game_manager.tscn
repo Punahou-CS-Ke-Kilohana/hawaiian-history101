@@ -1,12 +1,99 @@
 [gd_scene format=3 uid="uid://cgva6eum73w20"]
 
 [ext_resource type="Script" uid="uid://ds7oow4o03s34" path="res://Game Management/game_manager.gd" id="1_70yv6"]
+[ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="2_bgyn1"]
 [ext_resource type="PackedScene" uid="uid://casv0q0qe8pv1" path="res://Game Management/main_menu.tscn" id="2_cp38q"]
 [ext_resource type="PackedScene" uid="uid://ceu1a80jl5xv7" path="res://Game Management/story_mode.tscn" id="2_smx3j"]
-[ext_resource type="PackedScene" uid="uid://cubt32ki7h6bh" path="res://node_3d.tscn" id="4_cp38q"]
+[ext_resource type="Script" uid="uid://l25kq3dkjb3c" path="res://directionarrow.gd" id="3_drna8"]
+[ext_resource type="FontFile" uid="uid://biunoei28mcle" path="res://Assets/UI/Atkinson-Hyperlegible-Bold-102.ttf" id="4_54a4o"]
+[ext_resource type="PackedScene" uid="uid://ftf8kt51x4l1" path="res://NPC.tscn" id="5_6xf3g"]
+[ext_resource type="PackedScene" uid="uid://vvfy8aomh8rm" path="res://UI/actionable.tscn" id="6_8f5vu"]
+[ext_resource type="Resource" uid="uid://by71uk22gsro2" path="res://Dialogue/Balloons/.KK_dalogue.dialogue" id="7_ytakj"]
+[ext_resource type="Resource" uid="uid://ctpfh8m6hvji5" path="res://notyet.dialogue" id="8_s2ats"]
+[ext_resource type="PackedScene" uid="uid://cpb8px75dpsxn" path="res://Dialogue/Balloons/balloon.tscn" id="9_1g8hn"]
+[ext_resource type="Resource" uid="uid://p5xv1tqynsgp" path="res://Dialogue/Balloons/villager.dialogue" id="10_4ei6l"]
+[ext_resource type="PackedScene" uid="uid://drg1fcx6gesox" path="res://Assets/Tropical_Environment_Pack_v2.0_Ready/Tropical Rain Forest_Source v2.0/game/art/shapes/rocks/used/Stones/GroupRocks01.DAE" id="11_ce24y"]
+[ext_resource type="PackedScene" uid="uid://br70rkcktxt1e" path="res://Day-Night-Cycle.tscn" id="12_wmxal"]
+[ext_resource type="PackedScene" uid="uid://brjbkvxu6afyy" path="res://items/Spear.tscn" id="13_qffla"]
+[ext_resource type="PackedScene" uid="uid://d3k86bl0hf2v5" path="res://trajectory.tscn" id="14_qxmgy"]
+[ext_resource type="Script" uid="uid://cm8270rmbrj3l" path="res://EnterAreaDialogue.gd" id="15_tsblo"]
+[ext_resource type="Resource" uid="uid://dufafm7e12klt" path="res://Dialogue/Balloons/RandomArea.dialogue" id="16_unrhv"]
+[ext_resource type="Resource" uid="uid://dkhwjj0mh045a" path="res://Dialogue/Balloons/ChantArea.dialogue" id="17_inw2p"]
+[ext_resource type="PackedScene" uid="uid://cvds1g81ewkek" path="res://Makahiki games/'Ulu Maika/'Ulu Maika.tscn" id="18_aaomo"]
+[ext_resource type="PackedScene" uid="uid://cufhx6f68oids" path="res://Makahiki games/Ihe Pahe'e.tscn" id="19_tstsu"]
+[ext_resource type="PackedScene" uid="uid://dbugiu54xkv2o" path="res://Makahiki games/'Ulu Maika/UluMaikaGoal.tscn" id="20_7tj8i"]
+[ext_resource type="PackedScene" uid="uid://djfjqnpb4ltia" path="res://Makahiki games/Makahikigamearea.tscn" id="21_5wv7k"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_3pots"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3pots"]
+bg_color = Color(0.09411765, 0.13725491, 0.1764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7254902, 0.58431375, 0.29411766, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 16.0
+expand_margin_top = 16.0
+expand_margin_right = 16.0
+expand_margin_bottom = 16.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3pots"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3pots"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4arys"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pots"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5pks6"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_3pots"]
+radius = 0.01
+height = 0.01
+
+[sub_resource type="Gradient" id="Gradient_pip2g"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3pots"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_noarx"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_twre2"]
+radius = 1.6163279
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wap5w"]
+size = Vector3(5.398926, 1.6079102, 4.0457764)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pip2g"]
+size = Vector3(3.5395508, 1.9658203, 1.8652344)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cs3hf"]
+size = Vector3(500, 1, 500)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jsnrv"]
+
+[sub_resource type="PackedScene" id="PackedScene_uthyg"]
+_bundled = {
+"conn_count": 6,
+"conns": PackedInt32Array(1073741875, 1073741874, 204, 203, 2, 0, 0, 1073741877, 1073741876, 206, 205, 2, 0, 0, 1073741879, 1073741878, 208, 207, 2, 0, 0, 1073741881, 1073741880, 210, 209, 2, 0, 0, 1073741883, 1073741882, 212, 211, 2, 0, 0, 1073741885, 1073741884, 214, 213, 2, 0, 0),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("Node3D", "Node3D", "ProtoController", "transform", "collision_mask", "base_speed", "sprint_speed", "DirectionArrow", "Node3D", "transform", "script", "target", "arrow_height", "ArrowMesh", "MeshInstance3D", "transform", "mesh", "CanvasLayer", "CanvasLayer", "Control", "Control", "layout_mode", "anchors_preset", "offset_right", "offset_bottom", "mouse_filter", "ArrivalPanel", "Label", "visible", "layout_mode", "offset_right", "offset_bottom", "theme_override_font_sizes/font_size", "theme_override_styles/normal", "text", "horizontal_alignment", "vertical_alignment", "HBoxContainer", "HBoxContainer", "layout_mode", "offset_right", "offset_bottom", "Checkmark", "Label", "layout_mode", "theme_override_colors/font_color", "theme_override_font_sizes/font_size", "VBoxContainer", "VBoxContainer", "layout_mode", "Heading", "Label", "layout_mode", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "DestinationLabel", "Label", "layout_mode", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "MeshInstance3D", "MeshInstance3D", "transform", "visible", "mesh", "CharacterBody3D", "CharacterBody3D", "visible", "Collider", "CollisionShape3D", "visible", "shape", "Floor", "MeshInstance3D", "transform", "top_level", "mesh", "StaticBody3D", "StaticBody3D", "CollisionShape3D", "CollisionShape3D", "shape", "RigidBody3D", "RigidBody3D", "transform", "CollisionShape3D", "CollisionShape3D", "shape", "CPUParticles3D", "CPUParticles3D", "transform", "amount", "mesh", "emission_shape", "emission_sphere_radius", "gravity", "radial_accel_min", "radial_accel_max", "color_ramp", "Block", "MeshInstance3D", "transform", "mesh", "StaticBody3D", "StaticBody3D", "CollisionShape3D", "CollisionShape3D", "shape", "King Kameha", "transform", "collision_layer", "collision_mask", "Actionable", "transform", "collision_mask", "dialogue_resource", "cannot_talk", "balloon_scene", "gives_quest", "quest_description", "CollisionShape3D", "CollisionShape3D", "transform", "shape", "Villager", "transform", "collision_layer", "collision_mask", "up_direction", "Actionable", "transform", "collision_mask", "dialogue_resource", "cannot_talk", "balloon_scene", "gives_quest", "quest_number", "quest_title", "quest_description", "CollisionShape3D", "CollisionShape3D", "transform", "shape", "GroupRocks01", "transform", "GodotSky", "Node3D", "Day-night", "transform", "Spear", "transform", "Spear2", "transform", "Spear3", "transform", "Trajectory", "transform", "player", "Area Triggers", "Node3D", "CutsceneArea", "Area3D", "script", "dialogue_resource", "balloon_scene", "CollisionShape3D", "CollisionShape3D", "transform", "shape", "ChantTrigger", "Area3D", "transform", "script", "dialogue_resource", "balloon_scene", "CollisionShape3D", "CollisionShape3D", "transform", "shape", "\'uluMaika", "transform", "IhePahe\'e", "transform", "Goal", "transform", "Area3D", "Area3D", "CollisionShape3D", "CollisionShape3D", "transform", "shape", "Makahikigamearea", "transform", "CanvasLayer", "CanvasLayer", "Area3D2", "Area3D", "CollisionShape3D", "CollisionShape3D", "transform", "shape", "debug_color", "_on_area_3d_body_entered", "body_entered", "_on_area_3d_body_entered", "body_entered", "_on_area_3d_body_entered", "body_entered", "_on_makahikigamearea_body_entered", "body_entered", "_on_makahikigamearea_body_exited", "body_exited", "_on_area_3d_2_body_entered", "body_entered"),
+"node_count": 51,
+"node_ids": PackedInt32Array(568439726, 101856760, 1740315183, 708910322, 267711562, 342166614, 271525883, 1413676811, 1360940267, 1959738683, 1524025968, 1701788455, 263565698, 897215602, 846721735, 177191347, 1405098661, 284616673, 661175475, 806397523, 2041961196, 241651414, 1723049145, 1036704941, 407646401, 376220098, 1464418373, 662854273, 1799998906, 1136717083, 159472190, 445540994, 1939943858, 871536686, 1671056940, 2053837963, 1374291331, 567413887, 1760408103, 2022823831, 768299764, 881726457, 312593304, 1971962749, 478190838, 423658724, 182961070, 1481788063, 1414601199, 1686506170, 1014590410),
+"node_paths": [NodePath("."), NodePath("./ProtoController"), NodePath("./ProtoController/DirectionArrow"), NodePath("./ProtoController/DirectionArrow"), NodePath("./ProtoController/DirectionArrow/CanvasLayer"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control/ArrivalPanel"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control/ArrivalPanel/HBoxContainer"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control/ArrivalPanel/HBoxContainer"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control/ArrivalPanel/HBoxContainer/VBoxContainer"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control/ArrivalPanel/HBoxContainer/VBoxContainer"), NodePath("."), NodePath("./MeshInstance3D"), NodePath("./MeshInstance3D/CharacterBody3D"), NodePath("."), NodePath("./Floor"), NodePath("./Floor/StaticBody3D"), NodePath("."), NodePath("./RigidBody3D"), NodePath("./RigidBody3D"), NodePath("."), NodePath("./Block"), NodePath("./Block/StaticBody3D"), NodePath("."), NodePath("./King Kameha"), NodePath("./King Kameha/Actionable"), NodePath("."), NodePath("./Villager"), NodePath("./Villager/Actionable"), NodePath("."), NodePath("."), NodePath("./GodotSky"), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("./Area Triggers"), NodePath("./Area Triggers/CutsceneArea"), NodePath("./Area Triggers"), NodePath("./Area Triggers/ChantTrigger"), NodePath("./Area Triggers"), NodePath("./Area Triggers"), NodePath("."), NodePath("."), NodePath("./Area3D"), NodePath("."), NodePath("."), NodePath("."), NodePath("./Area3D2"), NodePath("ProtoController"), NodePath("Area3D"), NodePath("Area Triggers/\'uluMaika"), NodePath("Area3D"), NodePath("Area Triggers/IhePahe\'e"), NodePath("Area3D"), NodePath("ProtoController"), NodePath("Makahikigamearea"), NodePath("ProtoController"), NodePath("Makahikigamearea"), NodePath("ProtoController"), NodePath("Area3D2")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 1073741824, 0, 2147483647, 2, 0, 4, 3, 1, 4, 2, 5, 3, 6, 4, 0, 1073741825, 0, 8, 7, -1, 4, 9, 5, 10, 6, 1073741835, 7, 12, 8, 0, 1073741826, 0, 14, 13, -1, 2, 15, 9, 16, 10, 0, 1073741827, 0, 18, 17, -1, 0, 0, 1073741828, 0, 20, 19, -1, 5, 21, 11, 22, 12, 23, 13, 24, 14, 25, 15, 0, 1073741829, 0, 27, 26, -1, 9, 28, 16, 29, 17, 30, 18, 31, 19, 32, 20, 33, 21, 34, 22, 35, 23, 36, 24, 0, 1073741830, 0, 38, 37, -1, 3, 39, 25, 40, 26, 41, 27, 0, 1073741831, 0, 43, 42, -1, 3, 44, 28, 45, 29, 46, 30, 0, 1073741832, 0, 48, 47, -1, 1, 49, 31, 0, 1073741833, 0, 51, 50, -1, 4, 52, 32, 53, 33, 54, 34, 55, 35, 0, 1073741834, 0, 57, 56, -1, 3, 58, 36, 59, 37, 60, 38, 0, 1073741835, 0, 62, 61, -1, 3, 63, 39, 64, 40, 65, 41, 0, 1073741836, 0, 67, 66, -1, 1, 68, 42, 0, 1073741837, 0, 70, 69, -1, 2, 71, 43, 72, 44, 0, 1073741838, 0, 74, 73, -1, 3, 75, 45, 76, 46, 77, 47, 0, 1073741839, 0, 79, 78, -1, 0, 0, 1073741840, 0, 81, 80, -1, 1, 82, 48, 0, 1073741841, 0, 84, 83, -1, 1, 85, 49, 0, 1073741842, 0, 87, 86, -1, 1, 88, 50, 0, 1073741843, 0, 90, 89, -1, 9, 91, 51, 92, 52, 93, 53, 94, 54, 95, 55, 96, 56, 97, 57, 98, 58, 99, 59, 0, 1073741844, 0, 101, 100, -1, 2, 102, 60, 103, 61, 0, 1073741845, 0, 105, 104, -1, 0, 0, 1073741846, 0, 107, 106, -1, 1, 108, 62, 0, 1073741847, 0, 2147483647, 109, 63, 3, 110, 64, 111, 65, 112, 66, 0, 1073741848, 0, 2147483647, 113, 67, 7, 114, 68, 115, 69, 116, 70, 117, 71, 118, 72, 119, 73, 120, 74, 0, 1073741849, 0, 122, 121, -1, 2, 123, 75, 124, 76, 0, 1073741850, 0, 2147483647, 125, 77, 4, 126, 78, 127, 79, 128, 80, 129, 81, 0, 1073741851, 0, 2147483647, 130, 82, 9, 131, 83, 132, 84, 133, 85, 134, 86, 135, 87, 136, 88, 137, 89, 138, 90, 139, 91, 0, 1073741852, 0, 141, 140, -1, 2, 142, 92, 143, 93, 0, 1073741853, 0, 2147483647, 144, 94, 1, 145, 95, 0, 1073741854, 0, 147, 146, -1, 0, 0, 1073741855, 0, 2147483647, 148, 96, 1, 149, 97, 0, 1073741856, 0, 2147483647, 150, 98, 1, 151, 99, 0, 1073741857, 0, 2147483647, 152, 100, 1, 153, 101, 0, 1073741858, 0, 2147483647, 154, 102, 1, 155, 103, 0, 1073741859, 0, 2147483647, 156, 104, 2, 157, 105, 1073741982, 106, 0, 1073741860, 0, 160, 159, -1, 0, 0, 1073741861, 0, 162, 161, -1, 3, 163, 107, 164, 108, 165, 109, 0, 1073741862, 0, 167, 166, -1, 2, 168, 110, 169, 111, 0, 1073741863, 0, 171, 170, -1, 4, 172, 112, 173, 113, 174, 114, 175, 115, 0, 1073741864, 0, 177, 176, -1, 2, 178, 116, 179, 117, 0, 1073741865, 0, 2147483647, 180, 118, 1, 181, 119, 0, 1073741866, 0, 2147483647, 182, 120, 1, 183, 121, 0, 1073741867, 0, 2147483647, 184, 122, 1, 185, 123, 0, 1073741868, 0, 187, 186, -1, 0, 0, 1073741869, 0, 189, 188, -1, 2, 190, 124, 191, 125, 0, 1073741870, 0, 2147483647, 192, 126, 1, 193, 127, 0, 1073741871, 0, 195, 194, -1, 0, 0, 1073741872, 0, 197, 196, -1, 0, 0, 1073741873, 0, 199, 198, -1, 3, 200, 128, 201, 129, 202, 130, 0),
+"variants": [ExtResource("2_bgyn1"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5548705, 2.82446), 3, 5.0, 15.0, Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0), ExtResource("3_drna8"), NodePath("../../King Kameha"), 2.5, Transform3D(0.71, 0, 0, 0, 8.466665e-09, 0.095, 0, -0.71, 1.1328637e-09, 0, -0.063, -1.255), SubResource("PrismMesh_3pots"), 3, 0, 1156.0, 648.0, 2, false, 0, 1153.0, 646.0, 48, SubResource("StyleBoxFlat_3pots"), "Destination Reached!", 1, 1, 0, 40.0, 40.0, 2, Color(0.7254902, 0.58431375, 0.29411766, 1), 32, 2, 2, Color(0.7254902, 0.58431375, 0.29411766, 1), ExtResource("4_54a4o"), 14, 2, ExtResource("4_54a4o"), 22, Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.71471, 1, 1.4162202), false, SubResource("CapsuleMesh_3pots"), false, false, SubResource("CapsuleShape3D_3pots"), Transform3D(91.61029, 0, 0, 0, 1, 0, 0, 0, 96.93573, 0.3941034, -0.05645728, 0.16691136), true, SubResource("BoxMesh_4arys"), SubResource("BoxShape3D_3pots"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3032618, 0), SubResource("SphereShape3D_5pks6"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24952793, 0.2770915, 9.614559), 1000, SubResource("SphereMesh_3pots"), 1, 0.2, Vector3(0, 5, 0), -0.57, -0.57, SubResource("Gradient_pip2g"), Transform3D(3.4336216, 0, 0, 0, 1.2800438, 0, 0, 0, 11.78473, 0.07470417, 0.9069154, -11.359979), SubResource("BoxMesh_3pots"), SubResource("BoxShape3D_noarx"), ExtResource("5_6xf3g"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.966581, 0.44022584, 0), 2, 3, ExtResource("6_8f5vu"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1018279, 2.0005815, 1.5403018), 3, ExtResource("7_ytakj"), ExtResource("8_s2ats"), ExtResource("9_1g8hn"), true, "Throw a spear", Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.722051, -0.84059966, -3.6518624), SubResource("SphereShape3D_twre2"), ExtResource("5_6xf3g"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.522862, 0.4280622, 20.739462), 2, 3, Vector3(0.9950372, 0.099503726, 0), ExtResource("6_8f5vu"), Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.7694674, 1.7604394, 0.95531404), 3, ExtResource("10_4ei6l"), ExtResource("8_s2ats"), ExtResource("9_1g8hn"), true, 2, "Quest 2", "Find the missing bird.", Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7621422, -0.84059966, -1.0625048), SubResource("SphereShape3D_twre2"), ExtResource("11_ce24y"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.900373, 1.5688682, 5.492096), ExtResource("12_wmxal"), Transform3D(1, 0, 0, 0, -0.99999994, -8.742277e-08, 0, 8.742277e-08, -0.99999994, 0.057867765, -0.027626038, 0), ExtResource("13_qffla"), Transform3D(-0.23484899, 0.061229955, -0.059973665, 0, 0.17493498, 0.17859942, 0.08570851, 0.16777557, -0.16433322, -1.2001553, 1.6232221, -4.7490215), ExtResource("13_qffla"), Transform3D(-0.23484899, 0.061229955, -0.059973665, 0, 0.17493498, 0.17859942, 0.08570851, 0.16777557, -0.16433322, -1.2001553, 1.6232221, -4.7490215), ExtResource("13_qffla"), Transform3D(-0.23484899, 0.061229955, -0.059973665, 0, 0.17493498, 0.17859942, 0.08570851, 0.16777557, -0.16433322, -1.2001553, 1.6232221, -4.7490215), ExtResource("14_qxmgy"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1075609, 2.3032036), NodePath("../ProtoController"), ExtResource("15_tsblo"), ExtResource("16_unrhv"), ExtResource("9_1g8hn"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3480536, 7.3250723), SubResource("BoxShape3D_wap5w"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9147229, 0, 0), ExtResource("15_tsblo"), ExtResource("17_inw2p"), ExtResource("9_1g8hn"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4638128, 1.3803734, 13.689432), SubResource("BoxShape3D_pip2g"), ExtResource("18_aaomo"), Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.92623115, 0), ExtResource("19_tstsu"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2351383, 0), ExtResource("20_7tj8i"), Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 36.49945), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -35.79895, 0), SubResource("BoxShape3D_cs3hf"), ExtResource("21_5wv7k"), Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0.4018488, 2.140305, 27.895184), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8977747, 6.876549), SubResource("BoxShape3D_jsnrv"), Color(0.95107216, 1.347661e-06, 0.56789273, 0.41960785)],
+"version": 3
+}
 
 [node name="GameManager" type="Node3D" unique_id=1216726570]
 script = ExtResource("1_70yv6")
 home_scene = ExtResource("2_cp38q")
 story_scene = ExtResource("2_smx3j")
-test_scene = ExtResource("4_cp38q")
+test_scene = SubResource("PackedScene_uthyg")

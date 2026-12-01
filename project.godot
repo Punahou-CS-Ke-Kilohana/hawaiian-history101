@@ -20,8 +20,8 @@ config/icon="res://icon.svg"
 DialogueManager="*uid://c3rodes2l3gxb"
 GlobalSettings="*uid://cakepw2j34tn5"
 QuestManager="*uid://pexf0yfj5a4k"
-SceneLoader="*uid://d3msfrmpgwu5r"
 QuestDatabase="*uid://cgbks2ebjs4ew"
+SceneLoader="*uid://d3msfrmpgwu5r"
 
 [dialogue_manager]
 
@@ -36,6 +36,10 @@ window/stretch/aspect="expand"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
+
+[filesystem]
+
+import/blender/enabled=false
 
 [global_group]
 

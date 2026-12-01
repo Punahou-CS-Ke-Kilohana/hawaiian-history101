@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 DialogueManager="*uid://c3rodes2l3gxb"
 GlobalSettings="*uid://cakepw2j34tn5"
 QuestManager="*uid://pexf0yfj5a4k"
+SceneLoader="*uid://d3msfrmpgwu5r"
 
 [dialogue_manager]
 

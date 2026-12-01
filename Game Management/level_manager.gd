@@ -5,7 +5,6 @@ class_name LevelManager
 signal level_changed(level_index: int, player_location: Vector3)
 signal level_completed
 
-# Store paths instead of PackedScenes.
 @export var levels: Array[String] = []
 
 @onready var level_container: Node = self
@@ -19,9 +18,8 @@ func start_level(level_index: int) -> void:
 	print("A. START_LEVEL CALLED")
 	print("B. LEVELS ARRAY SIZE: ", levels.size())
 
-	# Check that the requested level exists.
 	if level_index < 0 or level_index >= levels.size():
-		print("ERROR: INVALID LEVEL INDEX")
+		push_error("Invalid level index: %d" % level_index)
 		return
 
 	var scene_path: String = levels[level_index]
@@ -29,14 +27,15 @@ func start_level(level_index: int) -> void:
 
 	var loader = get_node("/root/SceneLoader")
 
-	# Begin threaded loading.
+	# Start threaded loading.
 	print("D. STARTING THREADED REQUEST")
 
 	var error = ResourceLoader.load_threaded_request(scene_path)
+
 	print("E. REQUEST RESULT: ", error)
 
 	if error != OK:
-		print("ERROR: THREADED REQUEST FAILED")
+		push_error("Threaded loading request failed.")
 		return
 
 	# Track loading progress.
@@ -66,13 +65,14 @@ func start_level(level_index: int) -> void:
 			break
 
 		if status == ResourceLoader.THREAD_LOAD_FAILED:
-			print("ERROR: LOADING FAILED")
+			push_error("Level loading failed.")
 			return
 
 		if status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			print("ERROR: INVALID RESOURCE")
+			push_error("Invalid level resource.")
 			return
 
+		# IMPORTANT: Allow Godot to process and render frames.
 		await get_tree().process_frame
 
 	print("G. RESOURCE LOADED")
@@ -81,7 +81,7 @@ func start_level(level_index: int) -> void:
 	var packed_scene = ResourceLoader.load_threaded_get(scene_path)
 
 	if not packed_scene is PackedScene:
-		print("ERROR: NOT A PACKED SCENE")
+		push_error("Loaded resource is not a PackedScene.")
 		return
 
 	# Instantiate and add the level.
@@ -97,7 +97,7 @@ func start_level(level_index: int) -> void:
 	)
 
 	if player == null:
-		print("ERROR: PROTOCONTROLLER NOT FOUND")
+		push_error("LevelManager: ProtoController not found.")
 		return
 
 	# Find and activate the gameplay camera.
@@ -130,7 +130,7 @@ func start_level(level_index: int) -> void:
 
 		print("TERRAIN: FOUND GENERATOR")
 
-		# Wait for the initial visible terrain LOD meshes.
+		# Wait for initial visible terrain LOD meshes.
 		await terrain.call(
 			"prepare_initial_lods",
 			camera
@@ -144,7 +144,7 @@ func start_level(level_index: int) -> void:
 
 	print("TERRAIN: INITIAL PREPARATION FINISHED")
 
-	# Wait for the completed terrain to be drawn.
+	# Wait for Godot to render the completed level.
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 
@@ -161,14 +161,12 @@ func start_level(level_index: int) -> void:
 
 func _find_island_terrain(root: Node) -> Node:
 
-	# Check the root itself first.
 	var root_script = root.get_script()
 
 	if root_script != null:
 		if root_script.resource_path.ends_with("IslandTerrain.gd"):
 			return root
 
-	# Search through the level's descendants.
 	var candidates = root.find_children(
 		"*",
 		"Node",
@@ -181,7 +179,6 @@ func _find_island_terrain(root: Node) -> Node:
 		var terrain_script = candidate.get_script()
 
 		if terrain_script != null:
-
 			if terrain_script.resource_path.ends_with(
 				"IslandTerrain.gd"
 			):
@@ -195,10 +192,8 @@ func _find_island_terrain(root: Node) -> Node:
 # =========================================================
 
 func has_next_level() -> bool:
-
 	return current_level + 1 < levels.size()
 
 
 func get_current_level() -> Node:
-
 	return current_level_instance

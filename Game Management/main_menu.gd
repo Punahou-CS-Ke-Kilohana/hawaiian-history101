@@ -18,21 +18,30 @@ func _on_options_pressed() -> void:
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 	
+
+
 func _on_start_pressed() -> void:
 	print("1. START BUTTON PRESSED")
 
 	get_tree().paused = false
+	hide()
 	GlobalSettings.main_menu = false
 
-	SceneLoader.loading_screen.visible = true
-	SceneLoader.loading_screen.set_loading_text("Preparing your journey...")
-	SceneLoader.loading_screen.set_progress(0.0)
+	# Show the loading screen.
+	var loader = get_node("/root/SceneLoader")
 
+	loader.loading_screen.visible = true
+	loader.loading_screen.set_loading_text("Preparing your journey...")
+	loader.loading_screen.set_progress(0.0)
+
+	# Give Godot time to draw the loading screen.
 	await get_tree().process_frame
 
 	print("2. CALLING GAME MANAGER")
 
+	# Start Story Mode ONCE.
 	get_node("/root/GameManager").change_to_story()
+
 	
 	DialogueManager.show_dialogue_balloon_scene(
 		balloon_scene,

@@ -14,6 +14,8 @@
 [ext_resource type="Script" uid="uid://2g5it6ntbi02" path="res://Story Levels/faint-lvl1.gd" id="12_806wk"]
 [ext_resource type="PackedScene" uid="uid://brjbkvxu6afyy" path="res://items/Spear.tscn" id="13_v1jij"]
 [ext_resource type="PackedScene" uid="uid://d3k86bl0hf2v5" path="res://trajectory.tscn" id="14_8odcs"]
+[ext_resource type="PackedScene" uid="uid://dbugiu54xkv2o" path="res://Makahiki games/'Ulu Maika/UluMaikaGoal.tscn" id="15_1ueiu"]
+[ext_resource type="PackedScene" uid="uid://cvds1g81ewkek" path="res://Makahiki games/'Ulu Maika/'Ulu Maika.tscn" id="16_rgi1e"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_hiukg"]
 
@@ -187,5 +189,16 @@ transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 88.73761, 25.667843,
 
 [node name="Trajectory" parent="." unique_id=1374291331 node_paths=PackedStringArray("player") instance=ExtResource("14_8odcs")]
 player = NodePath("../ProtoController")
+
+[node name="Goal" parent="." unique_id=478190838 instance=ExtResource("15_1ueiu")]
+transform = Transform3D(0.40399605, 0, -0.29459667, 0, 0.5, 0, 0.29459667, 0, 0.40399605, 115.444244, 25.573383, -27.629541)
+
+[node name="\'uluMaika" parent="." unique_id=312593304 instance=ExtResource("16_rgi1e")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 97.591324, 26.99785, -37.895737)
+held_position = Vector3(100, 30, -20)
+
+[node name="\'uluMaika2" parent="." unique_id=1241729852 instance=ExtResource("16_rgi1e")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 98.3651, 26.99785, -37.895737)
+held_position = Vector3(100, 30, -20)
 
 [connection signal="body_entered" from="FaintTrigger" to="FaintTrigger" method="_on_body_entered"]

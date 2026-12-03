@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://drg1fcx6gesox" path="res://Assets/Tropical_Environment_Pack_v2.0_Ready/Tropical Rain Forest_Source v2.0/game/art/shapes/rocks/used/Stones/GroupRocks01.DAE" id="2_a0tk4"]
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://addons/proto_controller/proto_controller.tscn" id="2_noarx"]
 [ext_resource type="PackedScene" uid="uid://vvfy8aomh8rm" path="res://UI/actionable.tscn" id="3_jka67"]
-[ext_resource type="Resource" uid="uid://qc4sq2ara30" path="res://Dialogue/Balloons/KK_dialogue.dialogue" id="3_jsk3o"]
 [ext_resource type="FontFile" uid="uid://biunoei28mcle" path="res://Assets/UI/Atkinson-Hyperlegible-Bold-102.ttf" id="3_tuemg"]
 [ext_resource type="PackedScene" uid="uid://cpb8px75dpsxn" path="res://Dialogue/Balloons/balloon.tscn" id="3_wc5p8"]
+[ext_resource type="Resource" uid="uid://by71uk22gsro2" path="res://Dialogue/Balloons/KK_dalogue.dialogue" id="6_jsnrv"]
 [ext_resource type="Resource" uid="uid://ctpfh8m6hvji5" path="res://notyet.dialogue" id="7_jsnrv"]
 [ext_resource type="Resource" uid="uid://p5xv1tqynsgp" path="res://Dialogue/Balloons/villager.dialogue" id="7_wlxy5"]
 [ext_resource type="PackedScene" uid="uid://brjbkvxu6afyy" path="res://items/Spear.tscn" id="9_4arys"]
@@ -85,7 +85,7 @@ sprint_speed = 15.0
 [node name="DirectionArrow" type="Node3D" parent="ProtoController" unique_id=1740315183 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 script = ExtResource("14_wlxy5")
-target = NodePath("../../King Kameha")
+target = NodePath("../../Villager")
 arrow_height = 2.5
 
 [node name="ArrowMesh" type="MeshInstance3D" parent="ProtoController/DirectionArrow" unique_id=708910322]
@@ -192,11 +192,10 @@ collision_mask = 3
 [node name="Actionable" parent="King Kameha" unique_id=376220098 instance=ExtResource("3_jka67")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1018279, 2.0005815, 1.5403018)
 collision_mask = 3
-dialogue_resource = ExtResource("3_jsk3o")
+dialogue_resource = ExtResource("6_jsnrv")
 cannot_talk = ExtResource("7_jsnrv")
 balloon_scene = ExtResource("3_wc5p8")
 gives_quest = true
-quest_description = "Throw a spear"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="King Kameha/Actionable" unique_id=1464418373]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.722051, -0.84059966, -3.6518624)
@@ -216,8 +215,6 @@ cannot_talk = ExtResource("7_jsnrv")
 balloon_scene = ExtResource("3_wc5p8")
 gives_quest = true
 quest_number = 2
-quest_title = "Quest 2"
-quest_description = "Find the missing bird."
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Villager/Actionable" unique_id=1136717083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7621422, -0.84059966, -1.0625048)

@@ -1,0 +1,21 @@
+~ start
+
+King Kamehameha: Hello traveler, who are you?
+- My name is Jordan => meet_KK
+- Who are YOU? => loop
+
+~ loop
+King Kamehameha: My name is King Kamehameha, who are you?
+- My name is Jordan => meet_KK
+- Who are YOU? => loop
+	
+	
+	
+~ meet_KK
+King Kamehameha: Jordan, you say? I have never heard of you...Are you from this island? 
+- No => KK_response
+
+~ KK_response
+King Kamehameha: Okay. Well, follow me!
+
+=> END

@@ -8,9 +8,9 @@
 [ext_resource type="FontFile" uid="uid://biunoei28mcle" path="res://Assets/UI/Atkinson-Hyperlegible-Bold-102.ttf" id="4_54a4o"]
 [ext_resource type="PackedScene" uid="uid://ftf8kt51x4l1" path="res://NPC.tscn" id="5_6xf3g"]
 [ext_resource type="PackedScene" uid="uid://vvfy8aomh8rm" path="res://UI/actionable.tscn" id="6_8f5vu"]
-[ext_resource type="Resource" uid="uid://qc4sq2ara30" path="res://Dialogue/Balloons/KK_dialogue.dialogue" id="7_ytakj"]
 [ext_resource type="Resource" uid="uid://ctpfh8m6hvji5" path="res://notyet.dialogue" id="8_s2ats"]
 [ext_resource type="PackedScene" uid="uid://cpb8px75dpsxn" path="res://Dialogue/Balloons/balloon.tscn" id="9_1g8hn"]
+[ext_resource type="Script" uid="uid://dbs4435dsf3ry" path="res://addons/dialogue_manager/dialogue_resource.gd" id="9_drna8"]
 [ext_resource type="Resource" uid="uid://p5xv1tqynsgp" path="res://Dialogue/Balloons/villager.dialogue" id="10_4ei6l"]
 [ext_resource type="PackedScene" uid="uid://drg1fcx6gesox" path="res://Assets/Tropical_Environment_Pack_v2.0_Ready/Tropical Rain Forest_Source v2.0/game/art/shapes/rocks/used/Stones/GroupRocks01.DAE" id="11_ce24y"]
 [ext_resource type="PackedScene" uid="uid://br70rkcktxt1e" path="res://Day-Night-Cycle.tscn" id="12_wmxal"]
@@ -63,6 +63,120 @@ colors = PackedColorArray(0, 0, 0, 1, 1, 1, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_noarx"]
 
+[sub_resource type="Resource" id="Resource_54a4o"]
+script = ExtResource("9_drna8")
+using_states = PackedStringArray()
+cues = {
+"KK_response": "14",
+"meet_KK": "10",
+"start": "2"
+}
+character_names = PackedStringArray("King Kamehameha")
+first_cue = "0"
+lines = {
+"0": {
+&"id": "0",
+&"next_id": "2",
+&"type": "cue"
+},
+"1": {
+&"id": "1",
+&"next_id": "2",
+&"type": ""
+},
+"10": {
+&"character": "King Kamehameha",
+&"id": "10",
+&"next_id": "11",
+&"static_id": "",
+&"text": "John, you say? I have never heard of you...Are you from this island?",
+&"type": "dialogue"
+},
+"11": {
+&"id": "11",
+&"next_id": "14",
+&"responses": PackedStringArray("11"),
+&"static_id": "",
+&"text": "No",
+&"type": "response"
+},
+"12": {
+&"id": "12",
+&"next_id": "13",
+&"type": ""
+},
+"13": {
+&"id": "13",
+&"next_id": "14",
+&"type": "cue"
+},
+"14": {
+&"character": "King Kamehameha",
+&"id": "14",
+&"next_id": "17",
+&"static_id": "",
+&"text": "Okay. Well, follow me!",
+&"type": "dialogue"
+},
+"16": {
+&"id": "16",
+&"next_id": "17",
+&"type": ""
+},
+"17": {
+&"id": "17",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"18": {
+&"id": "18",
+&"next_id": "19",
+&"type": ""
+},
+"19": {
+&"id": "19",
+&"is_snippet": false,
+&"next_id": "end",
+&"next_id_after": "",
+&"type": "goto"
+},
+"2": {
+&"id": "2",
+&"next_id": "3",
+&"static_id": "",
+&"text": "Villager2:",
+&"type": "dialogue"
+},
+"3": {
+&"id": "3",
+&"next_id": "10",
+&"responses": PackedStringArray("3", "4"),
+&"static_id": "",
+&"text": "My name is John",
+&"type": "response"
+},
+"4": {
+&"id": "4",
+&"next_id": "end",
+&"static_id": "",
+&"text": "Who are YOU?",
+&"type": "response"
+},
+"8": {
+&"id": "8",
+&"next_id": "9",
+&"type": ""
+},
+"9": {
+&"id": "9",
+&"next_id": "10",
+&"type": "cue"
+}
+}
+metadata/dialogue_manager_version = "4.1.0"
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_twre2"]
 radius = 1.6163279
 
@@ -88,7 +202,7 @@ _bundled = {
 "node_ids": PackedInt32Array(568439726, 101856760, 1740315183, 708910322, 267711562, 342166614, 271525883, 1413676811, 1360940267, 1959738683, 1524025968, 1701788455, 263565698, 897215602, 846721735, 177191347, 1405098661, 284616673, 661175475, 806397523, 2041961196, 241651414, 1723049145, 1036704941, 407646401, 376220098, 1464418373, 662854273, 1799998906, 1136717083, 159472190, 445540994, 1939943858, 871536686, 1671056940, 2053837963, 1374291331, 567413887, 1760408103, 2022823831, 768299764, 881726457, 312593304, 1971962749, 478190838, 423658724, 182961070, 1481788063, 1414601199, 1686506170, 1014590410),
 "node_paths": [NodePath("."), NodePath("./ProtoController"), NodePath("./ProtoController/DirectionArrow"), NodePath("./ProtoController/DirectionArrow"), NodePath("./ProtoController/DirectionArrow/CanvasLayer"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control/ArrivalPanel"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control/ArrivalPanel/HBoxContainer"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control/ArrivalPanel/HBoxContainer"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control/ArrivalPanel/HBoxContainer/VBoxContainer"), NodePath("./ProtoController/DirectionArrow/CanvasLayer/Control/ArrivalPanel/HBoxContainer/VBoxContainer"), NodePath("."), NodePath("./MeshInstance3D"), NodePath("./MeshInstance3D/CharacterBody3D"), NodePath("."), NodePath("./Floor"), NodePath("./Floor/StaticBody3D"), NodePath("."), NodePath("./RigidBody3D"), NodePath("./RigidBody3D"), NodePath("."), NodePath("./Block"), NodePath("./Block/StaticBody3D"), NodePath("."), NodePath("./King Kameha"), NodePath("./King Kameha/Actionable"), NodePath("."), NodePath("./Villager"), NodePath("./Villager/Actionable"), NodePath("."), NodePath("."), NodePath("./GodotSky"), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("."), NodePath("./Area Triggers"), NodePath("./Area Triggers/CutsceneArea"), NodePath("./Area Triggers"), NodePath("./Area Triggers/ChantTrigger"), NodePath("./Area Triggers"), NodePath("./Area Triggers"), NodePath("."), NodePath("."), NodePath("./Area3D"), NodePath("."), NodePath("."), NodePath("."), NodePath("./Area3D2"), NodePath("ProtoController"), NodePath("Area3D"), NodePath("Area Triggers/\'uluMaika"), NodePath("Area3D"), NodePath("Area Triggers/IhePahe\'e"), NodePath("Area3D"), NodePath("ProtoController"), NodePath("Makahikigamearea"), NodePath("ProtoController"), NodePath("Makahikigamearea"), NodePath("ProtoController"), NodePath("Area3D2")],
 "nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 1073741824, 0, 2147483647, 2, 0, 4, 3, 1, 4, 2, 5, 3, 6, 4, 0, 1073741825, 0, 8, 7, -1, 4, 9, 5, 10, 6, 1073741835, 7, 12, 8, 0, 1073741826, 0, 14, 13, -1, 2, 15, 9, 16, 10, 0, 1073741827, 0, 18, 17, -1, 0, 0, 1073741828, 0, 20, 19, -1, 5, 21, 11, 22, 12, 23, 13, 24, 14, 25, 15, 0, 1073741829, 0, 27, 26, -1, 9, 28, 16, 29, 17, 30, 18, 31, 19, 32, 20, 33, 21, 34, 22, 35, 23, 36, 24, 0, 1073741830, 0, 38, 37, -1, 3, 39, 25, 40, 26, 41, 27, 0, 1073741831, 0, 43, 42, -1, 3, 44, 28, 45, 29, 46, 30, 0, 1073741832, 0, 48, 47, -1, 1, 49, 31, 0, 1073741833, 0, 51, 50, -1, 4, 52, 32, 53, 33, 54, 34, 55, 35, 0, 1073741834, 0, 57, 56, -1, 3, 58, 36, 59, 37, 60, 38, 0, 1073741835, 0, 62, 61, -1, 3, 63, 39, 64, 40, 65, 41, 0, 1073741836, 0, 67, 66, -1, 1, 68, 42, 0, 1073741837, 0, 70, 69, -1, 2, 71, 43, 72, 44, 0, 1073741838, 0, 74, 73, -1, 3, 75, 45, 76, 46, 77, 47, 0, 1073741839, 0, 79, 78, -1, 0, 0, 1073741840, 0, 81, 80, -1, 1, 82, 48, 0, 1073741841, 0, 84, 83, -1, 1, 85, 49, 0, 1073741842, 0, 87, 86, -1, 1, 88, 50, 0, 1073741843, 0, 90, 89, -1, 9, 91, 51, 92, 52, 93, 53, 94, 54, 95, 55, 96, 56, 97, 57, 98, 58, 99, 59, 0, 1073741844, 0, 101, 100, -1, 2, 102, 60, 103, 61, 0, 1073741845, 0, 105, 104, -1, 0, 0, 1073741846, 0, 107, 106, -1, 1, 108, 62, 0, 1073741847, 0, 2147483647, 109, 63, 3, 110, 64, 111, 65, 112, 66, 0, 1073741848, 0, 2147483647, 113, 67, 7, 114, 68, 115, 69, 116, 70, 117, 71, 118, 72, 119, 73, 120, 74, 0, 1073741849, 0, 122, 121, -1, 2, 123, 75, 124, 76, 0, 1073741850, 0, 2147483647, 125, 77, 4, 126, 78, 127, 79, 128, 80, 129, 81, 0, 1073741851, 0, 2147483647, 130, 82, 9, 131, 83, 132, 84, 133, 85, 134, 86, 135, 87, 136, 88, 137, 89, 138, 90, 139, 91, 0, 1073741852, 0, 141, 140, -1, 2, 142, 92, 143, 93, 0, 1073741853, 0, 2147483647, 144, 94, 1, 145, 95, 0, 1073741854, 0, 147, 146, -1, 0, 0, 1073741855, 0, 2147483647, 148, 96, 1, 149, 97, 0, 1073741856, 0, 2147483647, 150, 98, 1, 151, 99, 0, 1073741857, 0, 2147483647, 152, 100, 1, 153, 101, 0, 1073741858, 0, 2147483647, 154, 102, 1, 155, 103, 0, 1073741859, 0, 2147483647, 156, 104, 2, 157, 105, 1073741982, 106, 0, 1073741860, 0, 160, 159, -1, 0, 0, 1073741861, 0, 162, 161, -1, 3, 163, 107, 164, 108, 165, 109, 0, 1073741862, 0, 167, 166, -1, 2, 168, 110, 169, 111, 0, 1073741863, 0, 171, 170, -1, 4, 172, 112, 173, 113, 174, 114, 175, 115, 0, 1073741864, 0, 177, 176, -1, 2, 178, 116, 179, 117, 0, 1073741865, 0, 2147483647, 180, 118, 1, 181, 119, 0, 1073741866, 0, 2147483647, 182, 120, 1, 183, 121, 0, 1073741867, 0, 2147483647, 184, 122, 1, 185, 123, 0, 1073741868, 0, 187, 186, -1, 0, 0, 1073741869, 0, 189, 188, -1, 2, 190, 124, 191, 125, 0, 1073741870, 0, 2147483647, 192, 126, 1, 193, 127, 0, 1073741871, 0, 195, 194, -1, 0, 0, 1073741872, 0, 197, 196, -1, 0, 0, 1073741873, 0, 199, 198, -1, 3, 200, 128, 201, 129, 202, 130, 0),
-"variants": [ExtResource("2_bgyn1"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5548705, 2.82446), 3, 5.0, 15.0, Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0), ExtResource("3_drna8"), NodePath("../../King Kameha"), 2.5, Transform3D(0.71, 0, 0, 0, 8.466665e-09, 0.095, 0, -0.71, 1.1328637e-09, 0, -0.063, -1.255), SubResource("PrismMesh_3pots"), 3, 0, 1156.0, 648.0, 2, false, 0, 1153.0, 646.0, 48, SubResource("StyleBoxFlat_3pots"), "Destination Reached!", 1, 1, 0, 40.0, 40.0, 2, Color(0.7254902, 0.58431375, 0.29411766, 1), 32, 2, 2, Color(0.7254902, 0.58431375, 0.29411766, 1), ExtResource("4_54a4o"), 14, 2, ExtResource("4_54a4o"), 22, Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.71471, 1, 1.4162202), false, SubResource("CapsuleMesh_3pots"), false, false, SubResource("CapsuleShape3D_3pots"), Transform3D(91.61029, 0, 0, 0, 1, 0, 0, 0, 96.93573, 0.3941034, -0.05645728, 0.16691136), true, SubResource("BoxMesh_4arys"), SubResource("BoxShape3D_3pots"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3032618, 0), SubResource("SphereShape3D_5pks6"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24952793, 0.2770915, 9.614559), 1000, SubResource("SphereMesh_3pots"), 1, 0.2, Vector3(0, 5, 0), -0.57, -0.57, SubResource("Gradient_pip2g"), Transform3D(3.4336216, 0, 0, 0, 1.2800438, 0, 0, 0, 11.78473, 0.07470417, 0.9069154, -11.359979), SubResource("BoxMesh_3pots"), SubResource("BoxShape3D_noarx"), ExtResource("5_6xf3g"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.966581, 0.44022584, 0), 2, 3, ExtResource("6_8f5vu"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1018279, 2.0005815, 1.5403018), 3, ExtResource("7_ytakj"), ExtResource("8_s2ats"), ExtResource("9_1g8hn"), true, "Throw a spear", Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.722051, -0.84059966, -3.6518624), SubResource("SphereShape3D_twre2"), ExtResource("5_6xf3g"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.522862, 0.4280622, 20.739462), 2, 3, Vector3(0.9950372, 0.099503726, 0), ExtResource("6_8f5vu"), Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.7694674, 1.7604394, 0.95531404), 3, ExtResource("10_4ei6l"), ExtResource("8_s2ats"), ExtResource("9_1g8hn"), true, 2, "Quest 2", "Find the missing bird.", Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7621422, -0.84059966, -1.0625048), SubResource("SphereShape3D_twre2"), ExtResource("11_ce24y"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.900373, 1.5688682, 5.492096), ExtResource("12_wmxal"), Transform3D(1, 0, 0, 0, -0.99999994, -8.742277e-08, 0, 8.742277e-08, -0.99999994, 0.057867765, -0.027626038, 0), ExtResource("13_qffla"), Transform3D(-0.23484899, 0.061229955, -0.059973665, 0, 0.17493498, 0.17859942, 0.08570851, 0.16777557, -0.16433322, -1.2001553, 1.6232221, -4.7490215), ExtResource("13_qffla"), Transform3D(-0.23484899, 0.061229955, -0.059973665, 0, 0.17493498, 0.17859942, 0.08570851, 0.16777557, -0.16433322, -1.2001553, 1.6232221, -4.7490215), ExtResource("13_qffla"), Transform3D(-0.23484899, 0.061229955, -0.059973665, 0, 0.17493498, 0.17859942, 0.08570851, 0.16777557, -0.16433322, -1.2001553, 1.6232221, -4.7490215), ExtResource("14_qxmgy"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1075609, 2.3032036), NodePath("../ProtoController"), ExtResource("15_tsblo"), ExtResource("16_unrhv"), ExtResource("9_1g8hn"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3480536, 7.3250723), SubResource("BoxShape3D_wap5w"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9147229, 0, 0), ExtResource("15_tsblo"), ExtResource("17_inw2p"), ExtResource("9_1g8hn"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4638128, 1.3803734, 13.689432), SubResource("BoxShape3D_pip2g"), ExtResource("18_aaomo"), Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.92623115, 0), ExtResource("19_tstsu"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2351383, 0), ExtResource("20_7tj8i"), Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 36.49945), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -35.79895, 0), SubResource("BoxShape3D_cs3hf"), ExtResource("21_5wv7k"), Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0.4018488, 2.140305, 27.895184), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8977747, 6.876549), SubResource("BoxShape3D_jsnrv"), Color(0.95107216, 1.347661e-06, 0.56789273, 0.41960785)],
+"variants": [ExtResource("2_bgyn1"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5548705, 2.82446), 3, 5.0, 15.0, Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0), ExtResource("3_drna8"), NodePath("../../King Kameha"), 2.5, Transform3D(0.71, 0, 0, 0, 8.466665e-09, 0.095, 0, -0.71, 1.1328637e-09, 0, -0.063, -1.255), SubResource("PrismMesh_3pots"), 3, 0, 1156.0, 648.0, 2, false, 0, 1153.0, 646.0, 48, SubResource("StyleBoxFlat_3pots"), "Destination Reached!", 1, 1, 0, 40.0, 40.0, 2, Color(0.7254902, 0.58431375, 0.29411766, 1), 32, 2, 2, Color(0.7254902, 0.58431375, 0.29411766, 1), ExtResource("4_54a4o"), 14, 2, ExtResource("4_54a4o"), 22, Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.71471, 1, 1.4162202), false, SubResource("CapsuleMesh_3pots"), false, false, SubResource("CapsuleShape3D_3pots"), Transform3D(91.61029, 0, 0, 0, 1, 0, 0, 0, 96.93573, 0.3941034, -0.05645728, 0.16691136), true, SubResource("BoxMesh_4arys"), SubResource("BoxShape3D_3pots"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3032618, 0), SubResource("SphereShape3D_5pks6"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24952793, 0.2770915, 9.614559), 1000, SubResource("SphereMesh_3pots"), 1, 0.2, Vector3(0, 5, 0), -0.57, -0.57, SubResource("Gradient_pip2g"), Transform3D(3.4336216, 0, 0, 0, 1.2800438, 0, 0, 0, 11.78473, 0.07470417, 0.9069154, -11.359979), SubResource("BoxMesh_3pots"), SubResource("BoxShape3D_noarx"), ExtResource("5_6xf3g"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.966581, 0.44022584, 0), 2, 3, ExtResource("6_8f5vu"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1018279, 2.0005815, 1.5403018), 3, SubResource("Resource_54a4o"), ExtResource("8_s2ats"), ExtResource("9_1g8hn"), true, "Throw a spear", Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.722051, -0.84059966, -3.6518624), SubResource("SphereShape3D_twre2"), ExtResource("5_6xf3g"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.522862, 0.4280622, 20.739462), 2, 3, Vector3(0.9950372, 0.099503726, 0), ExtResource("6_8f5vu"), Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.7694674, 1.7604394, 0.95531404), 3, ExtResource("10_4ei6l"), ExtResource("8_s2ats"), ExtResource("9_1g8hn"), true, 2, "Quest 2", "Find the missing bird.", Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7621422, -0.84059966, -1.0625048), SubResource("SphereShape3D_twre2"), ExtResource("11_ce24y"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.900373, 1.5688682, 5.492096), ExtResource("12_wmxal"), Transform3D(1, 0, 0, 0, -0.99999994, -8.742277e-08, 0, 8.742277e-08, -0.99999994, 0.057867765, -0.027626038, 0), ExtResource("13_qffla"), Transform3D(-0.23484899, 0.061229955, -0.059973665, 0, 0.17493498, 0.17859942, 0.08570851, 0.16777557, -0.16433322, -1.2001553, 1.6232221, -4.7490215), ExtResource("13_qffla"), Transform3D(-0.23484899, 0.061229955, -0.059973665, 0, 0.17493498, 0.17859942, 0.08570851, 0.16777557, -0.16433322, -1.2001553, 1.6232221, -4.7490215), ExtResource("13_qffla"), Transform3D(-0.23484899, 0.061229955, -0.059973665, 0, 0.17493498, 0.17859942, 0.08570851, 0.16777557, -0.16433322, -1.2001553, 1.6232221, -4.7490215), ExtResource("14_qxmgy"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1075609, 2.3032036), NodePath("../ProtoController"), ExtResource("15_tsblo"), ExtResource("16_unrhv"), ExtResource("9_1g8hn"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3480536, 7.3250723), SubResource("BoxShape3D_wap5w"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9147229, 0, 0), ExtResource("15_tsblo"), ExtResource("17_inw2p"), ExtResource("9_1g8hn"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4638128, 1.3803734, 13.689432), SubResource("BoxShape3D_pip2g"), ExtResource("18_aaomo"), Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.92623115, 0), ExtResource("19_tstsu"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2351383, 0), ExtResource("20_7tj8i"), Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 36.49945), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -35.79895, 0), SubResource("BoxShape3D_cs3hf"), ExtResource("21_5wv7k"), Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0.4018488, 2.140305, 27.895184), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8977747, 6.876549), SubResource("BoxShape3D_jsnrv"), Color(0.95107216, 1.347661e-06, 0.56789273, 0.41960785)],
 "version": 3
 }
 

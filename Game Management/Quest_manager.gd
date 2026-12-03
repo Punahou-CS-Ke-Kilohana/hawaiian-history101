@@ -5,9 +5,9 @@ signal quest_updated(quest: Dictionary)
 var current_quest_number: int = 1
 
 var current_quest: Dictionary = {
-	"title": "",
-	"description": "No quest yet",
-	"active": false
+	"title": "The First Quest",
+	"description": "Find the Village",
+	"active": true
 }
 
 

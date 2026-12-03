@@ -19,3 +19,7 @@ func _on_body_entered(body: Node3D) -> void:
 
 	get_parent().finish_level()
 	print("fainted")
+	# Complete the quest
+	if QuestManager.current_quest["active"]:
+		QuestManager.complete_quest()
+		print("Quest completed!")

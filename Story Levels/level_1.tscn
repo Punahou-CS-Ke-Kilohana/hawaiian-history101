@@ -78,7 +78,7 @@ size = Vector3(0.33654785, 1, 0.3043213)
 script = ExtResource("1_hiukg")
 
 [node name="ProtoController" parent="." unique_id=709718729 instance=ExtResource("1_w0ckv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.282894, 48.491627, -57.781273)
+transform = Transform3D(0.7998106, 0, -0.6002525, 0, 1, 0, 0.6002525, 0, 0.7998106, -185.21626, 11.828187, -296.78995)
 base_speed = 5.0
 
 [node name="DirectionArrow" type="Node3D" parent="ProtoController" unique_id=1670372266 node_paths=PackedStringArray("target")]
@@ -195,10 +195,8 @@ transform = Transform3D(0.40399605, 0, -0.29459667, 0, 0.5, 0, 0.29459667, 0, 0.
 
 [node name="\'uluMaika" parent="." unique_id=312593304 instance=ExtResource("16_rgi1e")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 97.591324, 26.99785, -37.895737)
-held_position = Vector3(100, 30, -20)
 
 [node name="\'uluMaika2" parent="." unique_id=1241729852 instance=ExtResource("16_rgi1e")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 98.3651, 26.99785, -37.895737)
-held_position = Vector3(100, 30, -20)
 
 [connection signal="body_entered" from="FaintTrigger" to="FaintTrigger" method="_on_body_entered"]

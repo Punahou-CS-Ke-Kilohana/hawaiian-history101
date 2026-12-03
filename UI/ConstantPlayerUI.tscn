@@ -38,7 +38,7 @@ offset_right = 1098.0
 offset_bottom = 43.0
 text = "Stamina"
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=913566727]
+[node name="Title" type="ColorRect" parent="." unique_id=913566727]
 layout_mode = 0
 offset_left = 995.0
 offset_top = 53.0
@@ -46,23 +46,45 @@ offset_right = 1136.0
 offset_bottom = 190.0
 color = Color(0.27450982, 0.27450982, 0.27450982, 0.32156864)
 
-[node name="Quest" type="Label" parent="ColorRect" unique_id=168852680]
+[node name="Quest" type="Label" parent="Title" unique_id=168852680]
+z_index = 1
 layout_mode = 0
 offset_left = 43.0
 offset_top = 1.0
 offset_right = 107.0
 offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Quest"
 horizontal_alignment = 1
 
-[node name="Quest_description" type="Label" parent="ColorRect" unique_id=1023954850]
+[node name="Quest_Title" type="Label" parent="Title" unique_id=1023954850]
+z_index = 1
 layout_mode = 0
 offset_left = 1.0
 offset_top = 28.0
 offset_right = 141.0
 offset_bottom = 100.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 12
 text = "Quest"
+autowrap_mode = 3
+
+[node name="Description" type="ColorRect" parent="." unique_id=586248551]
+layout_mode = 0
+offset_left = 995.0
+offset_top = 53.0
+offset_right = 1136.0
+offset_bottom = 190.0
+color = Color(0.27450982, 0.27450982, 0.27450982, 0.32156864)
+
+[node name="Quest_description" type="Label" parent="Description" unique_id=2128534345]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 65.0
+offset_right = 141.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 
 [node name="Completion" type="ColorRect" parent="." unique_id=380231831]
@@ -89,6 +111,8 @@ offset_left = 1.0
 offset_top = 28.0
 offset_right = 141.0
 offset_bottom = 100.0
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 17
 text = "QUEST COMPLETE"
+horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3

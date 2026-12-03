@@ -22,6 +22,7 @@ GlobalSettings="*uid://cakepw2j34tn5"
 QuestManager="*uid://pexf0yfj5a4k"
 QuestDatabase="*uid://cgbks2ebjs4ew"
 SceneLoader="*uid://d3msfrmpgwu5r"
+FunFactDatabase="*uid://dnojkxjj276n1"
 
 [dialogue_manager]
 
@@ -168,7 +169,7 @@ slide={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://Dialogue/main.dialogue", "res://Dialogue/Balloons/Title Screen.dialogue", "res://Dialogue/Balloons/villager.dialogue", "res://Dialogue/Balloons/Villager2.dialogue", "res://Dialogue/Balloons/ChantArea.dialogue", "res://Dialogue/Balloons/RandomArea.dialogue", "res://notyet.dialogue", "res://Dialogue/Balloons/KK_dialogue.dialogue")
+locale/translations_pot_files=PackedStringArray("res://Dialogue/main.dialogue", "res://Dialogue/Balloons/Title Screen.dialogue", "res://Dialogue/Balloons/villager.dialogue", "res://Dialogue/Balloons/Villager2.dialogue", "res://Dialogue/Balloons/ChantArea.dialogue", "res://Dialogue/Balloons/RandomArea.dialogue", "res://notyet.dialogue", "res://Dialogue/Balloons/KK_dialogue.dialogue", "res://Dialogue/Balloons/.KK_dalogue.dialogue")
 
 [layer_names]
 

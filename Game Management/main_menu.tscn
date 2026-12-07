@@ -5,14 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://beonqa1i13ax3" path="res://UI/OptionsMenu.tscn" id="2_s8yhl"]
 [ext_resource type="PackedScene" uid="uid://cpb8px75dpsxn" path="res://Dialogue/Balloons/balloon.tscn" id="3_skj7g"]
 [ext_resource type="Shader" uid="uid://baqf5lqsankmp" path="res://UI/pause_menu.gdshader" id="4_4mf5v"]
-[ext_resource type="Texture2D" uid="uid://bnfx22nitf03g" path="res://Assets/UI/title.png" id="5_e1eqt"]
+[ext_resource type="Texture2D" uid="uid://1nclbjeukxuo" path="res://Assets/UI/new title.png" id="5_jdkht"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t6syg"]
 shader = ExtResource("4_4mf5v")
 shader_parameter/lod = 2.1090001001775
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b37jj"]
-texture = ExtResource("5_e1eqt")
+texture = ExtResource("5_jdkht")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3pots"]
 
@@ -21,7 +21,7 @@ content_margin_left = 270.0
 content_margin_top = 40.0
 content_margin_right = 270.0
 content_margin_bottom = 40.0
-bg_color = Color(0.6, 0.6, 0.6, 0.54901963)
+bg_color = Color(0.12413887, 0.12413887, 0.12413887, 0.54901963)
 corner_radius_top_left = 40
 corner_radius_top_right = 40
 corner_radius_bottom_right = 40
@@ -33,7 +33,7 @@ content_margin_left = 270.0
 content_margin_top = 40.0
 content_margin_right = 270.0
 content_margin_bottom = 40.0
-bg_color = Color(0.6, 0.6, 0.6, 0.54901963)
+bg_color = Color(0.1254902, 0.1254902, 0.1254902, 0.54901963)
 corner_radius_top_left = 40
 corner_radius_top_right = 40
 corner_radius_bottom_right = 40
@@ -44,7 +44,7 @@ content_margin_left = 270.0
 content_margin_top = 40.0
 content_margin_right = 270.0
 content_margin_bottom = 40.0
-bg_color = Color(0.6, 0.6, 0.6, 0.54901963)
+bg_color = Color(0.1254902, 0.1254902, 0.1254902, 0.54901963)
 corner_radius_top_left = 40
 corner_radius_top_right = 40
 corner_radius_bottom_right = 40
@@ -133,6 +133,18 @@ theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_t4ff4")
 text = "Quit
 "
+
+[node name="Label" type="Label" parent="MainMenu/ColorRect" unique_id=666564746]
+layout_mode = 0
+offset_left = 510.64417
+offset_top = 150.74396
+offset_right = 1058.6442
+offset_bottom = 307.74396
+theme_override_colors/font_color = Color(0.15247649, 0.15247649, 0.15247646, 1)
+theme_override_font_sizes/font_size = 56
+text = "HAWAIIAN HISTORY:
+101"
+horizontal_alignment = 1
 
 [node name="OptionsMenu" parent="." unique_id=1056913999 instance=ExtResource("2_s8yhl")]
 process_mode = 3

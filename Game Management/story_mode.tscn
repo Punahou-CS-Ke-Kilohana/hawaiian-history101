@@ -11,7 +11,7 @@ script = ExtResource("1_jumcm")
 
 [node name="LevelManager" type="Node3D" parent="." unique_id=601060984]
 script = ExtResource("2_ae65c")
-levels = Array[String](["res://node_3d.tscn", "res://Story Levels/level_1.tscn"])
+levels = Array[String](["res://Story Levels/level_1.tscn"])
 
 [node name="LevelTransition" type="Node3D" parent="." unique_id=599096126]
 visible = false

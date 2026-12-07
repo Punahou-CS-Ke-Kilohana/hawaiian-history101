@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://w1s5t3yncypf"]
 
 [ext_resource type="Script" uid="uid://daxj6gwixu8wj" path="res://loading_screen.gd" id="1_nisfs"]
-[ext_resource type="Texture2D" uid="uid://bnfx22nitf03g" path="res://Assets/UI/title.png" id="2_sa8ka"]
+[ext_resource type="Texture2D" uid="uid://1nclbjeukxuo" path="res://Assets/UI/new title.png" id="2_nisfs"]
 
 [node name="LoadingScreen" type="CanvasLayer" unique_id=1307524927]
 process_mode = 3
@@ -18,13 +18,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -204.0
-offset_top = -226.0
-offset_right = 1204.0
-offset_bottom = 820.0
+offset_left = -4.0
+offset_right = 2443.0
+offset_bottom = 1330.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_sa8ka")
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("2_nisfs")
 stretch_mode = 6
 
 [node name="Title" type="Label" parent="Control" unique_id=237606026]
@@ -78,3 +78,15 @@ offset_bottom = 648.0
 theme_override_font_sizes/font_size = 30
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="Label" type="Label" parent="Control" unique_id=196614275]
+layout_mode = 0
+offset_left = 570.0
+offset_top = 168.0
+offset_right = 1080.0
+offset_bottom = 315.0
+theme_override_colors/font_color = Color(0.15007517, 0.15007517, 0.15007517, 1)
+theme_override_font_sizes/font_size = 52
+text = "HAWAIIAN HISTORY:
+101"
+horizontal_alignment = 1

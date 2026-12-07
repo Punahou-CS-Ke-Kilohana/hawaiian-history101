@@ -13,6 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://dbugiu54xkv2o" path="res://Makahiki games/'Ulu Maika/UluMaikaGoal.tscn" id="11_pdq1q"]
 [ext_resource type="PackedScene" uid="uid://cvds1g81ewkek" path="res://Makahiki games/'Ulu Maika/'Ulu Maika.tscn" id="12_bu88f"]
 [ext_resource type="Texture2D" uid="uid://de616ccc6bmwj" path="res://Assets/npcs/alii/alii_alii_tex.png" id="13_bu88f"]
+[ext_resource type="PackedScene" uid="uid://vvfy8aomh8rm" path="res://UI/actionable.tscn" id="14_51mdc"]
+[ext_resource type="Resource" uid="uid://5n30hjlvpkau" path="res://Dialogue/Balloons/on_the_hill.dialogue" id="15_7labw"]
+[ext_resource type="Resource" uid="uid://ctpfh8m6hvji5" path="res://notyet.dialogue" id="16_dbarw"]
+[ext_resource type="PackedScene" uid="uid://cpb8px75dpsxn" path="res://Dialogue/Balloons/balloon.tscn" id="17_u78vb"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_wap5w"]
 subdivide_width = 30
@@ -128,6 +132,8 @@ bind/23/pose = Transform3D(-1.3010414e-18, 0.9999999, 1.1175864e-08, -1, 2.23517
 bind/24/name = &"RightHand"
 bind/24/bone = -1
 bind/24/pose = Transform3D(4.3597538e-08, 2.6077032e-08, 0.99999994, -0.99999994, 1.8626451e-08, 1.5745172e-07, 3.7252903e-09, -0.9999998, -7.450581e-09, -3.7252903e-09, -0.71000004, 1.4899999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pots"]
 
 [node name="Level 2" type="Node3D" unique_id=214548992]
 script = ExtResource("1_7nt0o")
@@ -365,5 +371,15 @@ mesh = SubResource("ArrayMesh_m7gwj")
 skin = SubResource("Skin_5icqt")
 skeleton = NodePath("..")
 
+[node name="Actionable" parent="alii" unique_id=376220098 instance=ExtResource("14_51mdc")]
+transform = Transform3D(-2.0775332, 0, -2.0212803, 0, 2.8985715, 0, 2.0212803, 0, -2.0775332, 0.44850922, 1.1179409, 0.24803352)
+dialogue_resource = ExtResource("15_7labw")
+cannot_talk = ExtResource("16_dbarw")
+balloon_scene = ExtResource("17_u78vb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="alii/Actionable" unique_id=1238527420]
+shape = SubResource("BoxShape3D_3pots")
+
 [node name="Spear2" parent="." unique_id=1951311143 instance=ExtResource("9_xi3o7")]
 transform = Transform3D(0.42782623, -0.0037521452, -0.25874817, -0.23647939, 0.19734682, -0.39386773, 0.10508197, 0.45939106, 0.16708562, 51.199932, 75.35999, 149.03445)
+script = null
